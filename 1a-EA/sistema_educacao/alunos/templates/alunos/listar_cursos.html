@@ -1,0 +1,36 @@
+{% extends 'alunos/base.html' %}
+
+{% block content %}
+<div class="section-header">
+    <h2>Lista de Cursos</h2>
+    <a href="{% url 'admin:index' %}" class="btn btn-secondary">Acessar Admin</a>
+</div>
+
+{% if cursos %}
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Título</th>
+                <th>Descrição</th>
+                <th>Alunos Matriculados</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for curso in cursos %}
+            <tr>
+                <td><strong>{{ curso.titulo }}</strong></td>
+                <td>{{ curso.descricao }}</td>
+                <td><span class="badge badge-success">{{ curso.alunos.count }} aluno(s)</span></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="empty-state">
+    <h3>Nenhum curso cadastrado</h3>
+    <p>Cadastre cursos através do Django Admin.</p>
+</div>
+{% endif %}
+{% endblock %}

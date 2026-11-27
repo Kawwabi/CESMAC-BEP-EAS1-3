@@ -1,0 +1,29 @@
+{% extends 'alunos/base.html' %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="stat-card">
+        <h3>Total de Alunos</h3>
+        <div class="number">{{ total_alunos }}</div>
+        <p>Alunos cadastrados no sistema</p>
+    </div>
+    <div class="stat-card">
+        <h3>Total de Cursos</h3>
+        <div class="number">{{ total_cursos }}</div>
+        <p>Cursos disponíveis para matrícula</p>
+    </div>
+    <div class="stat-card">
+        <h3>Total de Produtos</h3>
+        <div class="number">{{ total_produtos }}</div>
+        <p>Produtos cadastrados no sistema</p>
+    </div>
+</div>
+
+<div class="table-container">
+    <h2 style="padding: 1.5rem; margin: 0; background: #f8f9fa; border-bottom: 1px solid #e9ecef;">Bem-vindo ao Sistema de Gestão Educacional</h2>
+    <div style="padding: 2rem; text-align: center; color: #666;">
+        <p>Use o menu acima para navegar entre Alunos, Cursos e Produtos.</p>
+        <p>O cadastro de produtos pode ser feito diretamente pelo formulário, sem depender do Django Admin.</p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,81 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Educacional - CESMAC</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f8f9fa; color: #333; line-height: 1.6; }
+        a { text-decoration: none; color: inherit; }
+        header { background: #1a1a1a; color: #fff; padding: 1rem 2rem; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+        .logo { font-size: 1.5rem; font-weight: 700; color: #ff7001; display: flex; align-items: center; gap: 0.5rem; }
+        .logo span { color: #fff; }
+        nav ul { display: flex; gap: 1.5rem; list-style: none; }
+        nav a { color: #ccc; font-weight: 500; transition: color 0.2s; padding: 0.5rem 0; border-bottom: 2px solid transparent; }
+        nav a:hover { color: #ff7001; border-bottom-color: #ff7001; }
+        nav a.active { color: #ff7001; border-bottom-color: #ff7001; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+        .alert { padding: 1rem; border-radius: 6px; margin-bottom: 1.5rem; }
+        .alert-success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .dashboard { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem; }
+        .stat-card { background: #fff; padding: 1.5rem; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-left: 4px solid #ff7001; }
+        .stat-card h3 { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; color: #666; margin-bottom: 0.5rem; }
+        .stat-card .number { font-size: 2.5rem; font-weight: 700; color: #ff7001; }
+        .stat-card p { font-size: 0.9rem; color: #666; margin-top: 0.5rem; }
+        .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem; }
+        .section-header h2 { font-size: 1.5rem; color: #1a1a1a; }
+        .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.5rem; border-radius: 6px; font-weight: 600; font-size: 0.9rem; transition: all 0.2s; border: none; cursor: pointer; }
+        .btn-primary { background: #ff7001; color: #fff; }
+        .btn-primary:hover { background: #e65c00; transform: translateY(-1px); }
+        .btn-secondary { background: #6c757d; color: #fff; }
+        .btn-secondary:hover { background: #5a6268; }
+        .table-container { background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); overflow: hidden; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 1.25rem; text-align: left; border-bottom: 1px solid #e9ecef; }
+        th { background: #f8f9fa; font-weight: 600; color: #495057; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.5px; }
+        tr:last-child td { border-bottom: none; }
+        tr:hover { background: #f1f3f5; }
+        .form-container { background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 2rem; max-width: 600px; }
+        .form-group { margin-bottom: 1.25rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; color: #495057; font-size: 0.9rem; }
+        .form-control { width: 100%; padding: 0.75rem; border: 1px solid #ced4da; border-radius: 6px; font-size: 1rem; }
+        .form-control:focus { outline: none; border-color: #ff7001; }
+        footer { background: #1a1a1a; color: #888; padding: 2rem; margin-top: 3rem; border-top: 1px solid #333; }
+        .footer-content { max-width: 1200px; margin: 0 auto; text-align: center; }
+        footer p { margin: 0.5rem 0; font-size: 0.9rem; }
+        .empty-state { text-align: center; padding: 3rem; color: #666; }
+        .empty-state h3 { color: #495057; margin-bottom: 0.5rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <div class="logo"><span>🎓</span> <span>Sistema Educacional</span></div>
+            <nav>
+                <ul>
+                    <li><a href="{% url 'home' %}" {% if request.resolver_match.url_name == 'home' %}class="active"{% endif %}>Início</a></li>
+                    <li><a href="{% url 'listar_alunos' %}" {% if request.resolver_match.url_name == 'listar_alunos' %}class="active"{% endif %}>Alunos</a></li>
+                    <li><a href="{% url 'listar_cursos' %}" {% if request.resolver_match.url_name == 'listar_cursos' %}class="active"{% endif %}>Cursos</a></li>
+                    <li><a href="{% url 'produto_new' %}" {% if request.resolver_match.url_name == 'produto_new' %}class="active"{% endif %}>Produtos</a></li>
+                    <li><a href="{% url 'admin:index' %}">Admin</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <div class="container">
+        {% if messages %}
+            {% for message in messages %}<div class="alert alert-success">{{ message }}</div>{% endfor %}
+        {% endif %}
+        {% block content %}{% endblock %}
+    </div>
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2026 CESMAC - Curso de Programação Back-end</p>
+            <p>Sistema de Gestão Educacional • Desenvolvido para a 2ª EA</p>
+        </div>
+    </footer>
+</body>
+</html>

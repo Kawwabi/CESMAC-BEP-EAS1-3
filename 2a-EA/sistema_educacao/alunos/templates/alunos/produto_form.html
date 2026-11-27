@@ -1,0 +1,24 @@
+{% extends 'alunos/base.html' %}
+
+{% block content %}
+<div class="section-header">
+    <h2>Cadastro de Produto</h2>
+    <a href="{% url 'home' %}" class="btn btn-secondary">Voltar ao Início</a>
+</div>
+
+<div class="form-container">
+    <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+        <div class="form-group">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}
+                <div style="color: #dc3545; font-size: 0.85rem; margin-top: 0.25rem;">{{ field.errors }}</div>
+            {% endif %}
+        </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary">Salvar Produto</button>
+    </form>
+</div>
+{% endblock %}
